@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>🧠 EYWA</h1>
+                <p class="tagline">Your AI Research Assistant for YouTube</p>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="https://t.me/your_bot" target="_blank" class="nav-link">Telegram Bot</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2 class="hero-title">Transform YouTube Videos into Insights</h2>
+                <p class="hero-subtitle">Get AI-powered summaries and ask questions about any YouTube video</p>
+            </section>
+
+            <!-- Input Section -->
+            <section class="input-section">
+                <form id="summarizeForm" class="form">
+                    <div class="form-group">
+                        <label for="videoUrl" class="form-label">YouTube Video URL</label>
+                        <input 
+                            type="text" 
+                            id="videoUrl" 
+                            name="url" 
+                            class="form-input" 
+                            placeholder="https://www.youtube.com/watch?v=..."
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="language" class="form-label">Summary Language</label>
+                        <select id="language" name="language" class="form-select">
+                            {% for lang in languages %}
+                            <option value="{{ lang.lower() }}" {% if lang == "English" %}selected{% endif %}>{{ lang }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="summarizeBtn">
+                        <span class="btn-text">Generate Summary</span>
+                        <span class="btn-loader" style="display: none;">⏳ Processing...</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state" style="display: none;">
+                <div class="loader"></div>
+                <p>Fetching transcript and generating summary...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state" style="display: none;">
+                <span class="error-icon">❌</span>
+                <h3>Error</h3>
+                <p id="errorMessage"></p>
+                <button onclick="location.reload()" class="btn btn-secondary">Try Again</button>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <!-- Summary Card -->
+                <div class="card summary-card">
+                    <div class="card-header">
+                        <h3>📝 Video Summary</h3>
+                    </div>
+                    <div class="card-body" id="summaryContent">
+                        <!-- Summary will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Q&A Section -->
+                <div class="card qa-card">
+                    <div class="card-header">
+                        <h3>💬 Ask Questions</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Suggested Questions -->
+                        <div id="suggestedQuestions" class="suggested-questions">
+                            <p class="small-text">Suggested questions:</p>
+                            <div id="questionsList"></div>
+                        </div>
+
+                        <!-- Question Form -->
+                        <form id="questionForm" class="question-form">
+                            <input type="hidden" id="currentVideoId" name="video_id">
+                            <input type="hidden" id="currentVideoUrl" name="url">
+                            <input type="hidden" id="currentLanguage" name="language">
+                            
+                            <div class="question-input-group">
+                                <input 
+                                    type="text" 
+                                    id="questionInput" 
+                                    name="question" 
+                                    class="form-input" 
+                                    placeholder="Ask a question about the video..."
+                                    required
+                                >
+                                <button type="submit" class="btn btn-primary">Ask</button>
+                            </div>
+                        </form>
+
+                        <!-- Answer Display -->
+                        <div id="answerDisplay" class="answer-display" style="display: none;">
+                            <div class="answer-content" id="answerContent"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features">
+                <h3 class="features-title">Why Choose EYWA?</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">📝</span>
+                        <h4>Structured Summaries</h4>
+                        <p>Get organized summaries with key points, timestamps, and core takeaways</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🎯</span>
+                        <h4>No Hallucinations</h4>
+                        <p>Answers grounded strictly in video content - no made-up information</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🌍</span>
+                        <h4>Multilingual</h4>
+                        <p>Supports English, Hindi, Telugu, Kannada, and Tamil</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">⚡</span>
+                        <h4>Fast & Accurate</h4>
+                        <p>Powered by OpenClaw LLM for quick and precise results</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 EYWA. Built with ❤️ using OpenClaw LLM</p>
+            <div class="footer-links">
+                <a href="https://github.com/yourusername/eywa" target="_blank">GitHub</a>
+                <a href="/about">About</a>
+                <a href="https://t.me/your_bot" target="_blank">Telegram</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

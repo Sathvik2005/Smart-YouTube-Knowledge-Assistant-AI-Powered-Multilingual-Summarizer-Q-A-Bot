@@ -1,0 +1,23 @@
+# Core dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-telegram-bot==20.7
+python-dotenv==1.0.0
+
+# Web Interface
+jinja2==3.1.2
+python-multipart==0.0.6
+
+# YouTube & Transcript
+youtube-transcript-api==0.6.1
+
+# LLM & AI
+requests==2.31.0
+aiohttp==3.9.1
+
+# Text processing
+sentence-transformers==2.2.2
+
+# Utilities
+pydantic==2.5.0
+pydantic-settings==2.1.0
